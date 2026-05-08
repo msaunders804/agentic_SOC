@@ -8,9 +8,12 @@ load_dotenv()
 
 async def main() -> None:
     client = WazuhClient(
-        host=os.environ["WAZUH_HOST"],
-        user=os.environ["WAZUH_USER"],
-        password=os.environ["WAZUH_PASSWORD"],
+        manager_host=os.environ["WAZUH_HOST"],
+        manager_user=os.environ["WAZUH_USER"],
+        manager_password=os.environ["WAZUH_PASSWORD"],
+        indexer_host=os.environ["WAZUH_INDEXER_HOST"],
+        indexer_user=os.environ["WAZUH_INDEXER_USER"],
+        indexer_password=os.environ["WAZUH_INDEXER_PASSWORD"],
         rule_level_min=7,
     )
 
